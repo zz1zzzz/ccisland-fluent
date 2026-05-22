@@ -1,0 +1,841 @@
+// Claude Island — Windows 11 Fluent Design System (Dark Theme)
+// Based on Fluent Design 2: Segoe UI Variable, Acrylic/Mica, accent blue, neutral spacing
+
+// ── Design Tokens (Fluent) ──
+
+@font-display: 'Segoe UI Variable', 'Segoe UI', -apple-system, sans-serif;
+@font-text: 'Segoe UI Variable', 'Segoe UI', -apple-system, sans-serif;
+@font-mono: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+
+// Fluent Colors (Windows 11)
+@fluent-accent: #60cdff;          // Windows 11 default accent blue
+@fluent-accent-light: #a8e0ff;    // Lighter accent for highlights/glows
+@fluent-accent-dark: #0086d1;     // Darker accent for pressed states
+@color-white: #ffffff;
+@near-black: #1d1d1f;
+@fluent-green: #6ccb5f;           // Windows 11 success green
+@fluent-orange: #ff8c42;          // Warning/attention
+@fluent-red: #e81123;             // Windows 11 error red
+@fluent-purple: #8764b8;          // Processing/thinking accent
+
+// Backgrounds (Fluent Mica/Acrylic)
+@fluent-bg-mica: rgba(32, 32, 32, 0.95);
+@fluent-bg-layer: rgba(44, 44, 44, 0.95);
+@fluent-bg-card: rgba(45, 45, 45, 0.95);
+@fluent-bg-hover: rgba(255, 255, 255, 0.06);
+@fluent-bg-active: rgba(255, 255, 255, 0.12);
+@fluent-bg-surface-1: rgba(255, 255, 255, 0.04);
+@fluent-bg-surface-2: rgba(255, 255, 255, 0.08);
+
+// Text (Fluent on dark)
+@text-primary: #ffffff;
+@text-secondary: rgba(255, 255, 255, 0.65);
+@text-tertiary: rgba(255, 255, 255, 0.45);
+@text-muted: rgba(255, 255, 255, 0.30);
+
+// Layout
+@compact-height: 36px;
+@expanded-width: 380px;
+
+// Fluent rounded corners
+@radius-control: 4px;      // Small (scrollbar, dots)
+@radius-default: 8px;      // Buttons, chips, inputs, session rows
+@radius-panel: 12px;       // Expanded panel, cards
+@radius-compact: 20px;     // Compact pill (small rounded rectangle)
+
+// Fluent easing curves
+@ease-decel: cubic-bezier(0.0, 0.0, 0.2, 1);     // Off/decelerated — for enter animations
+@ease-accel: cubic-bezier(0.4, 0.0, 1.0, 1);     // In/accelerated — for exit animations
+@ease-standard: cubic-bezier(0.4, 0.0, 0.2, 1);   // Standard — for interactive controls
+
+// ── Base Reset ──
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: transparent;
+  font-family: @font-text;
+  color: @text-primary;
+  overflow: hidden;
+  -webkit-app-region: no-drag;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// ── Compact (Pill, small rounded rectangle) ──
+
+.compact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px 0 16px;
+  height: @compact-height;
+  background: @fluent-bg-mica;
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  border-radius: @radius-compact;               // Small rounded rect
+  cursor: pointer;
+  transition: all 0.25s @ease-standard;
+  margin: 0 auto;
+  width: fit-content;
+  min-width: 200px;
+  max-width: 420px;
+  border: 1px solid @fluent-bg-surface-2;
+
+  &:hover {
+    background: @fluent-bg-layer;
+    .close-btn { opacity: 0.5; }
+  }
+}
+
+.close-btn {
+  font-size: 14px;
+  line-height: 1;
+  color: @text-tertiary;
+  opacity: 0;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: @radius-control;
+  transition: opacity 0.15s @ease-decel, color 0.15s @ease-decel;
+  flex-shrink: 0;
+
+  &:hover {
+    opacity: 1 !important;
+    color: @color-white;
+  }
+}
+
+// ── Status Dot ──
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: @fluent-bg-surface-2;
+  flex-shrink: 0;
+  transition: background 0.25s @ease-standard;
+
+  &.active {
+    background: @fluent-accent;
+    box-shadow: 0 0 6px 2px rgba(96, 205, 255, 0.45);
+    animation: dot-pulse 1.8s ease-in-out infinite;
+  }
+  &.thinking {
+    background: @fluent-purple;
+    box-shadow: 0 0 6px 2px rgba(135, 100, 184, 0.5);
+    animation: glow 1.4s ease-in-out infinite;
+  }
+  &.pending {
+    background: @fluent-orange;
+    animation: pulse 1.5s infinite;
+  }
+  &.done {
+    background: @fluent-green;
+    animation: done-pop 0.4s ease-out;
+  }
+  &.idle {
+    background: @fluent-bg-surface-2;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 4px 1px rgba(135, 100, 184, 0.35); }
+  50% { box-shadow: 0 0 10px 4px rgba(135, 100, 184, 0.7); }
+}
+
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 4px 1px rgba(96, 205, 255, 0.25); transform: scale(1); }
+  50% { box-shadow: 0 0 8px 3px rgba(96, 205, 255, 0.55); transform: scale(1.15); }
+}
+
+@keyframes done-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.5); box-shadow: 0 0 8px 3px rgba(108, 203, 95, 0.5); }
+  100% { transform: scale(1); }
+}
+
+.status-text {
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &.done-text {
+    color: @fluent-green;
+    animation: done-fade 15s ease-out forwards;
+  }
+
+  &.shimmer {
+    background: linear-gradient(90deg, #fff 25%, @fluent-accent 50%, #fff 75%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 2.5s infinite linear;
+  }
+}
+
+@keyframes done-fade {
+  0% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0.4; }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+// ── Expanded Panel (Windows 11 Acrylic) ──
+
+.expanded {
+  background: rgba(32, 32, 32, 0.95);            // Mica base layer (95% opaque)
+  backdrop-filter: blur(40px) saturate(125%) brightness(120%);   // W11 Acrylic
+  -webkit-backdrop-filter: blur(40px) saturate(125%) brightness(120%);
+  border-radius: @radius-panel;
+  padding: 16px;
+  width: @expanded-width;
+  max-height: 520px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:                                            // W11 layered shadow
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    0 8px 24px rgba(0, 0, 0, 0.3);
+  margin: 0 auto;
+  animation: expandIn 0.35s @ease-decel;
+
+  // 有审批/问题 pending 时,隐藏 chat-history 和 log-list,让位给 approval-card
+  &.has-pending {
+    #chat-history,
+    #log-list,
+    #log-thinking-bar { display: none !important; }
+  }
+}
+
+// approvals 容器不被 flex 压缩,避免遮挡下方区域
+#approvals {
+  flex-shrink: 0;
+}
+
+@keyframes expandIn {
+  from { opacity: 0; transform: scale(0.96) translateY(-8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.hidden { display: none !important; }
+
+// ── Header ──
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+
+  .title {
+    font-family: @font-display;
+    font-weight: 600;
+  }
+
+  .cwd {
+    color: @text-secondary;
+    flex: 1;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .elapsed {
+    color: @text-tertiary;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.collapse-btn {
+  background: none;
+  border: none;
+  color: @text-tertiary;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: @radius-default;
+  transition: all 0.15s @ease-decel;
+
+  &:hover {
+    background: @fluent-bg-hover;
+    color: @color-white;
+  }
+}
+
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 10px 0;
+}
+
+// ── Approval Card ──
+
+.approval-card {
+  background: @fluent-bg-card;
+  border: 1px solid @fluent-bg-surface-2;
+  border-radius: @radius-panel;
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  animation: slideIn 0.25s @ease-decel;
+
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-family: @font-display;
+    font-weight: 600;
+    color: @fluent-orange;
+    margin-bottom: 8px;
+  }
+
+  .tool-desc {
+    font-size: 11px;
+    font-family: @font-mono;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.5;
+    margin-bottom: 10px;
+    word-break: break-all;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// ── Buttons (Fluent Style) ──
+
+.btn {
+  padding: 6px 18px;
+  border: none;
+  border-radius: @radius-default;
+  font-size: 12px;
+  font-family: @font-text;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s @ease-decel;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.btn-deny {
+  background: rgba(232, 17, 35, 0.12);
+  color: #ff6b7a;
+  &:hover { background: rgba(232, 17, 35, 0.25); }
+}
+
+.btn-allow {
+  background: rgba(108, 203, 95, 0.12);
+  color: @fluent-green;
+  flex: 1;
+  &:hover { background: rgba(108, 203, 95, 0.25); }
+}
+
+.btn-allow-always {
+  background: rgba(96, 205, 255, 0.12);
+  color: @fluent-accent;
+  &:hover { background: rgba(96, 205, 255, 0.25); }
+}
+
+// ── Section Title ──
+
+.section-title {
+  font-size: 11px;
+  font-family: @font-text;
+  font-weight: 600;
+  color: @text-tertiary;
+  margin: 10px 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+// ── Task List ──
+
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 12px;
+}
+
+.task-icon {
+  font-size: 10px;
+  &.completed { color: @fluent-green; }
+  &.in-progress { color: @fluent-accent; }
+  &.pending { color: @text-muted; }
+}
+
+// ── Tool History ──
+
+.tool-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 11px;
+  color: @text-secondary;
+
+  .name {
+    font-family: @font-mono;
+    font-weight: 500;
+    width: 50px;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .desc {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .duration {
+    font-variant-numeric: tabular-nums;
+    color: @text-muted;
+  }
+}
+
+// ── AskUserQuestion Card ──
+
+.question-card {
+  background: @fluent-bg-card;
+  border: 1px solid @fluent-bg-surface-2;
+  border-radius: @radius-panel;
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  animation: slideIn 0.25s @ease-decel;
+
+  .question-header {
+    font-size: 11px;
+    font-family: @font-display;
+    font-weight: 600;
+    color: @fluent-accent;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .question-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: @text-primary;
+    margin-bottom: 10px;
+    line-height: 1.47;
+  }
+
+  .options-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .option-chip {
+    padding: 5px 14px;
+    border: 1px solid @fluent-bg-surface-2;
+    border-radius: @radius-default;
+    background: @fluent-bg-hover;
+    color: @text-primary;
+    font-size: 12px;
+    font-family: @font-text;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s @ease-decel;
+
+    &:hover {
+      background: @fluent-bg-active;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    &.selected {
+      background: rgba(96, 205, 255, 0.2);
+      border-color: @fluent-accent;
+      color: @color-white;
+    }
+  }
+
+  .other-row {
+    margin-bottom: 10px;
+  }
+
+  .other-input {
+    width: 100%;
+    padding: 7px 12px;
+    border: 1px solid @fluent-bg-surface-2;
+    border-radius: @radius-default;
+    background: rgba(255, 255, 255, 0.04);
+    color: @text-primary;
+    font-size: 12px;
+    font-family: @font-text;
+    outline: none;
+    transition: all 0.15s @ease-decel;
+
+    &::placeholder { color: @text-muted; }
+    &:focus {
+      border-color: @fluent-accent;
+      background: rgba(96, 205, 255, 0.06);
+      box-shadow: 0 0 0 2px rgba(96, 205, 255, 0.2);
+    }
+  }
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 8px 20px;
+  background: @fluent-accent;
+  color: @near-black;
+  border: none;
+  border-radius: @radius-default;
+  font-size: 12px;
+  font-family: @font-text;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s @ease-decel;
+
+  &:hover {
+    background: @fluent-accent-light;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+// ── Panel Header ──
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+
+  .panel-title {
+    font-size: 13px;
+    font-family: @font-display;
+    font-weight: 600;
+    color: @text-primary;
+    flex: 1;
+  }
+}
+
+// ── Auto-Approve Toggle (Windows 11 Style) ──
+
+.auto-approve-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-right: 8px;
+
+  input[type="checkbox"] {
+    display: none;
+  }
+
+  .toggle-track {
+    width: 40px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    position: relative;
+    transition: background 0.25s @ease-standard;
+  }
+
+  .toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    background: @color-white;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    transition: transform 0.25s @ease-standard;
+  }
+
+  input:checked ~ .toggle-track {
+    background: @fluent-accent;
+
+    .toggle-thumb {
+      transform: translateX(20px);
+    }
+  }
+
+  .toggle-label {
+    font-size: 11px;
+    font-family: @font-text;
+    color: @text-secondary;
+  }
+}
+
+.terminal-btn {
+  background: @fluent-bg-hover;
+  border: 1px solid @fluent-bg-surface-2;
+  border-radius: @radius-default;
+  color: @text-secondary;
+  font-size: 11px;
+  font-family: @font-text;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: all 0.15s @ease-decel;
+
+  &:hover {
+    background: @fluent-bg-active;
+    color: @color-white;
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+}
+
+// ── Session List ──
+
+.session-list {
+  margin-bottom: 8px;
+  flex-shrink: 0;
+  max-height: 126px;
+  overflow-y: auto;
+
+  &.has-sessions {
+    background: @fluent-bg-hover;
+    border-radius: @radius-panel;
+    padding: 4px;
+    margin-bottom: 10px;
+  }
+
+  &::-webkit-scrollbar { width: 6px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: @radius-control;
+    min-height: 20px;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+  }
+
+  .session-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: @radius-default;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s @ease-decel;
+
+    &:hover { background: @fluent-bg-active; }
+    &.active {
+      background: rgba(96, 205, 255, 0.08);
+      border: 1px solid rgba(96, 205, 255, 0.15);
+      .session-cwd { color: @text-primary; }
+    }
+
+    .session-cwd {
+      flex: 1;
+      color: @text-secondary;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .session-tools {
+      color: @text-muted;
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+    }
+
+    .dot-idle { background: @fluent-bg-surface-2; }
+  }
+}
+
+// ── Chat History ──
+
+.chat-history {
+  margin-top: 8px;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  background: @fluent-bg-hover;
+  border: 1px solid @fluent-bg-surface-2;
+  border-radius: @radius-panel;
+  padding: 8px 10px;
+
+  &::-webkit-scrollbar { width: 6px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: @radius-control;
+    min-height: 20px;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+  }
+
+  &.hidden {
+    display: none;
+  }
+
+  .chat-line {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 4px 0;
+    font-size: 12px;
+    line-height: 1.45;
+
+    .chat-role {
+      flex-shrink: 0;
+      width: 22px;
+      color: @text-tertiary;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .chat-content {
+      flex: 1;
+      min-width: 0;
+      color: @text-secondary;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    &.chat-user .chat-role {
+      color: @fluent-accent;
+    }
+
+    &.chat-assistant .chat-role {
+      color: @fluent-green;
+    }
+  }
+
+  .chat-empty {
+    font-size: 12px;
+    color: @text-muted;
+  }
+}
+
+// ── Log List ──
+
+.log-list {
+  margin-top: 8px;
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 180px;
+  overflow-y: auto;
+
+  // Windows 11 overlay scrollbar
+  &::-webkit-scrollbar { width: 6px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: @radius-control;
+    min-height: 20px;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+  }
+
+  .log-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+    font-size: 12px;
+    color: @text-secondary;
+    line-height: 1.47;
+    min-width: 0;
+
+    b {
+      color: @color-white;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    code {
+      font-family: @font-mono;
+      font-size: 11px;
+      color: @text-secondary;
+      background: none;
+      padding: 0;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &.running b { color: @fluent-accent; }
+    &.thinking b { color: @fluent-purple; }
+    &.complete b { color: @fluent-green; }
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    &.dot-done { background: @fluent-green; }
+    &.dot-running { background: @fluent-accent; animation: pulse 1.2s infinite; }
+    &.dot-thinking { background: @fluent-purple; animation: glow 1.4s ease-in-out infinite; }
+    &.dot-complete { background: @fluent-green; }
+  }
+}
+
+.log-thinking-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 8px 0 2px;
+  margin-top: 4px;
+  border-top: 1px solid @fluent-bg-surface-2;
+  font-size: 12px;
+  color: @fluent-accent;
+  font-weight: 500;
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    &.dot-thinking { background: @fluent-purple; animation: glow 1.4s ease-in-out infinite; }
+  }
+}
