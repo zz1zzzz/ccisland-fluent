@@ -4,6 +4,8 @@
 
 CCIsland 是 macOS 和 Windows 上的 Claude Code 灵动岛 —— 在屏幕顶部以悬浮岛的形式，实时展示终端中 Claude Code 的执行进度和审批操作。
 
+> **Fluent Design UI 适配改造**，基于 [colna](https://github.com/colna) 的原作 [CCIsland](https://github.com/colna/CCIsland)。原版的 macOS 原生设计、架构和核心功能的所有功劳归于原作者。
+
 ![Tauri](https://img.shields.io/badge/Tauri-v2-FFC131?logo=tauri&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-2021-000000?logo=rust&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.5-3178C6?logo=typescript&logoColor=white)
@@ -234,10 +236,6 @@ pnpm tauri:build
 | TypeScript 5.5 | 前端类型安全 |
 | Less | 样式预处理 |
 | @tauri-apps/api | 前端 ↔ 后端桥接 |
-
-## 致谢
-
-本项目是基于 [colna](https://github.com/colna) 的原作 [CCIsland](https://github.com/colna/CCIsland) 进行的 **Fluent Design UI 适配改造**。原版的 macOS 原生设计、架构和核心功能的所有功劳归于原作者。
 
 ## 许可证
 

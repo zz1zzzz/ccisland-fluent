@@ -4,6 +4,8 @@
 
 CCIsland is a Dynamic Island for Claude Code on macOS and Windows — displays real-time execution progress and approval actions from your terminal Claude Code session as a floating island at the top of your screen.
 
+> **Fluent Design UI adaptation** based on the original [CCIsland](https://github.com/colna/CCIsland) by [colna](https://github.com/colna). All credit for the original macOS-native design, architecture, and core functionality goes to the original author.
+
 ![Tauri](https://img.shields.io/badge/Tauri-v2-FFC131?logo=tauri&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-2021-000000?logo=rust&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.5-3178C6?logo=typescript&logoColor=white)
@@ -234,10 +236,6 @@ pnpm tauri:build
 | TypeScript 5.5 | Frontend type safety |
 | Less | Style preprocessing |
 | @tauri-apps/api | Frontend ↔ backend bridge |
-
-## Acknowledgements
-
-This project is a **Fluent Design UI adaptation** based on the original [CCIsland](https://github.com/colna/CCIsland) by [colna](https://github.com/colna). All credit for the original macOS-native design, architecture, and core functionality goes to the original author.
 
 ## License
 
