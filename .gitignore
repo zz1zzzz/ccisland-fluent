@@ -9,5 +9,10 @@ out/
 .vercel/
 .turbo/
 
+# Claude Code 本地配置（第三方 skills、hooks 等）
+.claude/
+.agents/
+.serena/
+
 # 兼容软链接,供已启动的 Claude Code 会话继续用旧 hook 路径; 不入仓库
 .claude/hooks/feishu-notify.py
