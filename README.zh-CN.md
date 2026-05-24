@@ -235,6 +235,10 @@ pnpm tauri:build
 | Less | 样式预处理 |
 | @tauri-apps/api | 前端 ↔ 后端桥接 |
 
+## 致谢
+
+本项目是基于 [colna](https://github.com/colna) 的原作 [CCIsland](https://github.com/colna/CCIsland) 进行的 **Fluent Design UI 适配改造**。原版的 macOS 原生设计、架构和核心功能的所有功劳归于原作者。
+
 ## 许可证
 
 MIT

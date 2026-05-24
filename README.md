@@ -235,6 +235,10 @@ pnpm tauri:build
 | Less | Style preprocessing |
 | @tauri-apps/api | Frontend ↔ backend bridge |
 
+## Acknowledgements
+
+This project is a **Fluent Design UI adaptation** based on the original [CCIsland](https://github.com/colna/CCIsland) by [colna](https://github.com/colna). All credit for the original macOS-native design, architecture, and core functionality goes to the original author.
+
 ## License
 
 MIT
